@@ -1,0 +1,56 @@
+# Apps Catalog entry for Shift Happens (busy-app/busy-apps-catalog).
+# Goes to applications/io.github.womzilla.shifthappens/manifest.yml in a fork of
+# the catalog. Before the pull request: set commit_sha to the commit to publish
+# (git rev-parse HEAD after pushing) and make sure screenshots/ exists there.
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Womzilla/busybar-shift-happens.git
+    commit_sha: 0000000000000000000000000000000000000000  # v1.42.0 (replace with the real commit)
+
+category: productivity
+
+short_description: Automatic pomodoro inside your working hours, with breaks, meetings, tasks, water and timers.
+
+description: |
+  # Shift Happens
+
+  A pomodoro that runs by itself during your working hours: set your schedule once and the bar
+  takes care of focus blocks, breaks and long breaks every day.
+
+  ## What it does
+  - **Automatic pomodoro** from the start to the end of your workday (25/5/15 by default, all
+    adjustable). A big countdown, a progress chip and the pomodoros of the cycle.
+  - **Alerts with sound** when a break starts and when work starts again, with an optional icon
+    (31 to choose from, on one or both sides).
+  - **Calendar (.ics)**: today's events in the day summary and a **meeting alert** a few minutes
+    before each one, with a countdown.
+  - **Tasks and daily habits**: up to 5 tasks from Setup; the current one shows while you work,
+    the wheel switches it and the TASKS menu marks it done. Optional reset every day.
+  - **Water**: count glasses with OK, a daily goal and a reminder if you have not drunk for a while.
+  - **Menu (OK button)**: timer (with its own alarm volume), manual pomodoro at any time,
+    stopwatch, guided breathing, countdown to a date, world clock and the next calendar events.
+  - **Brightness and volume by time slot** (work, free time, night) and reminders to move outside
+    working hours.
+
+  ## Buttons
+  - **OK**: menu. **Top button**: day summary. **Wheel**: next/previous task on the pomodoro.
+  - **Back**: close / go back.
+
+  ## Setup
+  Everything is configured in Apps > Shift Happens > Setup on the bar's web page: schedule,
+  pomodoro lengths, alerts (text, icon, sound), calendar link, timer, water, brightness and
+  volume, display options and the texts on screen.
+
+changelog: |
+  First version in the Apps Catalog: automatic pomodoro inside working hours, alerts with icons
+  and sounds, calendar with meeting alerts, tasks and habits, water tracker, timer, manual
+  pomodoro, stopwatch, breathing, countdown, world clock, and brightness/volume by time slot.
+
+screenshots:
+  - screenshots/1.png
+  - screenshots/2.png
+  - screenshots/3.png
+  - screenshots/4.png
+  - screenshots/5.png
+  - screenshots/6.png

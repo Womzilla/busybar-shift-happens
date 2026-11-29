@@ -1,0 +1,1295 @@
+{
+  "format_version": 1,
+  "version": 3,
+  "fields": {
+    "schedule": {
+      "type": "group",
+      "label": "Schedule",
+      "description": "When the automatic pomodoro starts and stops",
+      "fields": {
+        "start": {
+          "type": "time",
+          "label": "Start",
+          "default": "08:00",
+          "description": "Time your workday starts"
+        },
+        "end": {
+          "type": "time",
+          "label": "End",
+          "default": "16:00",
+          "description": "Time your workday ends"
+        },
+        "days": {
+          "type": "group",
+          "label": "Days",
+          "description": "Days of the week you work",
+          "fields": {
+            "monday": {
+              "type": "boolean",
+              "label": "Monday",
+              "default": true
+            },
+            "tuesday": {
+              "type": "boolean",
+              "label": "Tuesday",
+              "default": true
+            },
+            "wednesday": {
+              "type": "boolean",
+              "label": "Wednesday",
+              "default": true
+            },
+            "thursday": {
+              "type": "boolean",
+              "label": "Thursday",
+              "default": true
+            },
+            "friday": {
+              "type": "boolean",
+              "label": "Friday",
+              "default": true
+            },
+            "saturday": {
+              "type": "boolean",
+              "label": "Saturday",
+              "default": false
+            },
+            "sunday": {
+              "type": "boolean",
+              "label": "Sunday",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    "pomodoro": {
+      "type": "group",
+      "label": "Pomodoro",
+      "description": "Length of the work and break blocks",
+      "fields": {
+        "work_min": {
+          "type": "integer",
+          "label": "Work (min)",
+          "default": 25,
+          "min": 5,
+          "max": 120,
+          "step": 5
+        },
+        "break_min": {
+          "type": "integer",
+          "label": "Break (min)",
+          "default": 5,
+          "min": 1,
+          "max": 30,
+          "step": 1
+        },
+        "long_break_min": {
+          "type": "integer",
+          "label": "Long break (min)",
+          "default": 15,
+          "min": 1,
+          "max": 60,
+          "step": 1
+        },
+        "long_break_every": {
+          "type": "integer",
+          "label": "Long break every",
+          "default": 4,
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "description": "Number of pomodoros before the long break"
+        },
+        "last_min_min": {
+          "type": "integer",
+          "label": "Shortest last pomodoro (min)",
+          "default": 10,
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "description": "At the end of the day the last pomodoro is shortened to finish on time. If it would be shorter than this, it is not started and the break lasts until the end"
+        }
+      }
+    },
+    "tasks": {
+      "type": "group",
+      "label": "Tasks",
+      "description": "Up to 5 tasks: shown one at a time while you work (wheel = next). Mark them done in the menu (OK > TASKS). With Reset every day they work as daily habits",
+      "fields": {
+        "task_1": {
+          "type": "string",
+          "label": "Task 1",
+          "default": "",
+          "max_length": 48
+        },
+        "task_2": {
+          "type": "string",
+          "label": "Task 2",
+          "default": "",
+          "max_length": 48
+        },
+        "task_3": {
+          "type": "string",
+          "label": "Task 3",
+          "default": "",
+          "max_length": 48
+        },
+        "task_4": {
+          "type": "string",
+          "label": "Task 4",
+          "default": "",
+          "max_length": 48
+        },
+        "task_5": {
+          "type": "string",
+          "label": "Task 5",
+          "default": "",
+          "max_length": 48
+        },
+        "tasks_daily": {
+          "type": "boolean",
+          "label": "Reset every day",
+          "default": false,
+          "description": "Done marks clear when the day changes: use the tasks as daily habits"
+        }
+      }
+    },
+    "alerts": {
+      "type": "group",
+      "label": "Alerts",
+      "description": "Full-screen messages when a break starts, when work starts again and when the day ends",
+      "fields": {
+        "break_alert": {
+          "type": "group",
+          "label": "Break alert",
+          "description": "Green alert (15 s) when a break starts, and the reminders to move in free time",
+          "fields": {
+            "stand_up_alert": {
+              "type": "boolean",
+              "label": "Show it",
+              "default": true
+            },
+            "stand_up_text": {
+              "type": "string",
+              "label": "Text",
+              "description": "Title of the alert. Short texts look best: if it does not fit it scrolls and loses its shadow. Emoji are removed (use Icon)",
+              "default": "STAND UP!",
+              "max_length": 48
+            },
+            "stand_up_icon": {
+              "type": "enum",
+              "label": "Icon",
+              "description": "16x16 picture next to the text. Each icon takes 16 px: if the text no longer fits it scrolls, and scrolling text has no shadow",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "my_water",
+                  "label": "Glass of water"
+                },
+                {
+                  "value": "my_dumbbell",
+                  "label": "Dumbbell"
+                },
+                {
+                  "value": "my_muscle",
+                  "label": "Muscle"
+                },
+                {
+                  "value": "coffee",
+                  "label": "Coffee"
+                },
+                {
+                  "value": "tea",
+                  "label": "Tea"
+                },
+                {
+                  "value": "drink_1",
+                  "label": "Drink"
+                },
+                {
+                  "value": "tomato",
+                  "label": "Tomato"
+                },
+                {
+                  "value": "apple_red",
+                  "label": "Apple (red)"
+                },
+                {
+                  "value": "apple_green",
+                  "label": "Apple (green)"
+                },
+                {
+                  "value": "pizza",
+                  "label": "Pizza"
+                },
+                {
+                  "value": "burger",
+                  "label": "Burger"
+                },
+                {
+                  "value": "work",
+                  "label": "Briefcase"
+                },
+                {
+                  "value": "study",
+                  "label": "Stack of books"
+                },
+                {
+                  "value": "book",
+                  "label": "Book"
+                },
+                {
+                  "value": "home",
+                  "label": "Home"
+                },
+                {
+                  "value": "football",
+                  "label": "Football"
+                },
+                {
+                  "value": "basketball",
+                  "label": "Basketball"
+                },
+                {
+                  "value": "tennis",
+                  "label": "Tennis"
+                },
+                {
+                  "value": "leaf",
+                  "label": "Leaf"
+                },
+                {
+                  "value": "crescent_moon_1",
+                  "label": "Moon"
+                },
+                {
+                  "value": "sparkls_2",
+                  "label": "Sparkles"
+                },
+                {
+                  "value": "yes",
+                  "label": "Check"
+                },
+                {
+                  "value": "heart_red",
+                  "label": "Heart (red)"
+                },
+                {
+                  "value": "heart_blue",
+                  "label": "Heart (blue)"
+                },
+                {
+                  "value": "heart_green",
+                  "label": "Heart (green)"
+                },
+                {
+                  "value": "emoji_happy",
+                  "label": "Smile"
+                },
+                {
+                  "value": "emoji_grinning",
+                  "label": "Grin"
+                },
+                {
+                  "value": "emoji_glasses",
+                  "label": "Cool"
+                },
+                {
+                  "value": "emoji_sleep",
+                  "label": "Sleepy"
+                },
+                {
+                  "value": "emoji_fatigue",
+                  "label": "Tired"
+                },
+                {
+                  "value": "emoji_heart_eyes",
+                  "label": "Love"
+                }
+              ]
+            },
+            "stand_up_icon_pos": {
+              "type": "enum",
+              "label": "Icon position",
+              "description": "Both sides leave the least room for the text (about 9 letters): a longer text scrolls and loses its shadow",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "both",
+                  "label": "Both sides"
+                }
+              ]
+            },
+            "break_sound": {
+              "type": "enum",
+              "label": "Sound",
+              "description": "Stock sound of the bar (Off = silent)",
+              "default": "calendar_reminder_ends",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "Off"
+                },
+                {
+                  "value": "calendar_event_starts",
+                  "label": "Chime: event starts"
+                },
+                {
+                  "value": "calendar_reminder_ends",
+                  "label": "Chime: reminder ends"
+                },
+                {
+                  "value": "volume_change",
+                  "label": "Click"
+                }
+              ]
+            }
+          }
+        },
+        "work_alert": {
+          "type": "group",
+          "label": "Work alert",
+          "description": "Red alert (5 s) when work starts again; below, the current task or POMO 3/15",
+          "fields": {
+            "focus_alert": {
+              "type": "boolean",
+              "label": "Show it",
+              "default": true
+            },
+            "focus_alert_text": {
+              "type": "string",
+              "label": "Text",
+              "description": "Title of the alert. Short texts look best: if it does not fit it scrolls and loses its shadow. Emoji are removed (use Icon)",
+              "default": "LET'S GO!",
+              "max_length": 48
+            },
+            "focus_alert_icon": {
+              "type": "enum",
+              "label": "Icon",
+              "description": "16x16 picture next to the text. Each icon takes 16 px: if the text no longer fits it scrolls, and scrolling text has no shadow",
+              "default": "none",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "my_water",
+                  "label": "Glass of water"
+                },
+                {
+                  "value": "my_dumbbell",
+                  "label": "Dumbbell"
+                },
+                {
+                  "value": "my_muscle",
+                  "label": "Muscle"
+                },
+                {
+                  "value": "coffee",
+                  "label": "Coffee"
+                },
+                {
+                  "value": "tea",
+                  "label": "Tea"
+                },
+                {
+                  "value": "drink_1",
+                  "label": "Drink"
+                },
+                {
+                  "value": "tomato",
+                  "label": "Tomato"
+                },
+                {
+                  "value": "apple_red",
+                  "label": "Apple (red)"
+                },
+                {
+                  "value": "apple_green",
+                  "label": "Apple (green)"
+                },
+                {
+                  "value": "pizza",
+                  "label": "Pizza"
+                },
+                {
+                  "value": "burger",
+                  "label": "Burger"
+                },
+                {
+                  "value": "work",
+                  "label": "Briefcase"
+                },
+                {
+                  "value": "study",
+                  "label": "Stack of books"
+                },
+                {
+                  "value": "book",
+                  "label": "Book"
+                },
+                {
+                  "value": "home",
+                  "label": "Home"
+                },
+                {
+                  "value": "football",
+                  "label": "Football"
+                },
+                {
+                  "value": "basketball",
+                  "label": "Basketball"
+                },
+                {
+                  "value": "tennis",
+                  "label": "Tennis"
+                },
+                {
+                  "value": "leaf",
+                  "label": "Leaf"
+                },
+                {
+                  "value": "crescent_moon_1",
+                  "label": "Moon"
+                },
+                {
+                  "value": "sparkls_2",
+                  "label": "Sparkles"
+                },
+                {
+                  "value": "yes",
+                  "label": "Check"
+                },
+                {
+                  "value": "heart_red",
+                  "label": "Heart (red)"
+                },
+                {
+                  "value": "heart_blue",
+                  "label": "Heart (blue)"
+                },
+                {
+                  "value": "heart_green",
+                  "label": "Heart (green)"
+                },
+                {
+                  "value": "emoji_happy",
+                  "label": "Smile"
+                },
+                {
+                  "value": "emoji_grinning",
+                  "label": "Grin"
+                },
+                {
+                  "value": "emoji_glasses",
+                  "label": "Cool"
+                },
+                {
+                  "value": "emoji_sleep",
+                  "label": "Sleepy"
+                },
+                {
+                  "value": "emoji_fatigue",
+                  "label": "Tired"
+                },
+                {
+                  "value": "emoji_heart_eyes",
+                  "label": "Love"
+                }
+              ]
+            },
+            "focus_alert_icon_pos": {
+              "type": "enum",
+              "label": "Icon position",
+              "description": "Both sides leave the least room for the text (about 9 letters): a longer text scrolls and loses its shadow",
+              "default": "left",
+              "options": [
+                {
+                  "value": "left",
+                  "label": "Left"
+                },
+                {
+                  "value": "right",
+                  "label": "Right"
+                },
+                {
+                  "value": "both",
+                  "label": "Both sides"
+                }
+              ]
+            },
+            "work_sound": {
+              "type": "enum",
+              "label": "Sound",
+              "description": "Stock sound of the bar (Off = silent)",
+              "default": "calendar_event_starts",
+              "options": [
+                {
+                  "value": "none",
+                  "label": "Off"
+                },
+                {
+                  "value": "calendar_event_starts",
+                  "label": "Chime: event starts"
+                },
+                {
+                  "value": "calendar_reminder_ends",
+                  "label": "Chime: reminder ends"
+                },
+                {
+                  "value": "volume_change",
+                  "label": "Click"
+                }
+              ]
+            }
+          }
+        },
+        "end_sound": {
+          "type": "enum",
+          "label": "Day end sound",
+          "description": "When the working day (or a manual pomodoro session) ends",
+          "default": "calendar_reminder_ends",
+          "options": [
+            {
+              "value": "none",
+              "label": "Off"
+            },
+            {
+              "value": "calendar_event_starts",
+              "label": "Chime: event starts"
+            },
+            {
+              "value": "calendar_reminder_ends",
+              "label": "Chime: reminder ends"
+            },
+            {
+              "value": "volume_change",
+              "label": "Click"
+            }
+          ]
+        }
+      }
+    },
+    "calendar": {
+      "type": "group",
+      "label": "Calendar & meetings",
+      "description": "Events in the day summary (top button), meeting alerts and the CALENDAR menu",
+      "fields": {
+        "calendar_url": {
+          "type": "string",
+          "label": "Calendar URL",
+          "description": "Any .ics link that opens without logging in: Google secret iCal address (recommended), Outlook published ICS, iCloud public link (webcal:// works). Empty = off. Refreshed every 15 min",
+          "default": "",
+          "max_length": 255,
+          "sensitive": true
+        },
+        "meeting_alert_min": {
+          "type": "integer",
+          "label": "Meeting alert (min before)",
+          "description": "Yellow alert with sound before each timed event of today, and again when it starts. 0 = off",
+          "default": 5,
+          "min": 0,
+          "max": 30,
+          "step": 1
+        },
+        "meeting_sound": {
+          "type": "enum",
+          "label": "Meeting sound",
+          "description": "Stock sound of the bar (Off = silent)",
+          "default": "calendar_event_starts",
+          "options": [
+            {
+              "value": "none",
+              "label": "Off"
+            },
+            {
+              "value": "calendar_event_starts",
+              "label": "Chime: event starts"
+            },
+            {
+              "value": "calendar_reminder_ends",
+              "label": "Chime: reminder ends"
+            },
+            {
+              "value": "volume_change",
+              "label": "Click"
+            }
+          ]
+        },
+        "event_read_secs": {
+          "type": "integer",
+          "label": "Event text time (s)",
+          "description": "How long the summary (with a calendar event) and the MEETING IN alert stay, so long names can scroll. Any button closes them",
+          "default": 60,
+          "min": 10,
+          "max": 120,
+          "step": 5
+        },
+        "meeting_pause": {
+          "type": "boolean",
+          "label": "Pause manual pomodoro in meetings",
+          "description": "Only the pomodoro started from the menu (OK > POMODORO): it freezes while a timed event of today is on and resumes where it was. The work-hours pomodoro is not affected",
+          "default": true
+        }
+      }
+    },
+    "timer": {
+      "type": "group",
+      "label": "Timer",
+      "description": "Alarm of the timer (OK > TIMER): it rings every 3 s until you press the top button",
+      "fields": {
+        "timer_sound": {
+          "type": "enum",
+          "label": "Alarm sound",
+          "description": "Stock sound of the bar (Off = silent)",
+          "default": "calendar_event_starts",
+          "options": [
+            {
+              "value": "none",
+              "label": "Off"
+            },
+            {
+              "value": "calendar_event_starts",
+              "label": "Chime: event starts"
+            },
+            {
+              "value": "calendar_reminder_ends",
+              "label": "Chime: reminder ends"
+            },
+            {
+              "value": "volume_change",
+              "label": "Click"
+            }
+          ]
+        },
+        "timer_volume": {
+          "type": "enum",
+          "label": "Alarm volume",
+          "description": "Volume of the timer alarm. Your volume comes back when you stop it (top button) or after 5 min. Keep = the volume the bar already has",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            },
+            {
+              "value": "20",
+              "label": "20%"
+            },
+            {
+              "value": "30",
+              "label": "30%"
+            },
+            {
+              "value": "40",
+              "label": "40%"
+            },
+            {
+              "value": "50",
+              "label": "50%"
+            },
+            {
+              "value": "60",
+              "label": "60%"
+            },
+            {
+              "value": "70",
+              "label": "70%"
+            },
+            {
+              "value": "80",
+              "label": "80%"
+            },
+            {
+              "value": "90",
+              "label": "90%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            }
+          ]
+        }
+      }
+    },
+    "free_time": {
+      "type": "group",
+      "label": "Move reminders",
+      "description": "Outside working hours, a green alert every N minutes to get up and move (uses the break alert and its sound)",
+      "fields": {
+        "free_move_every": {
+          "type": "integer",
+          "label": "Move every (min)",
+          "default": 60,
+          "min": 0,
+          "max": 240,
+          "step": 15,
+          "description": "0 = off"
+        },
+        "free_move_from": {
+          "type": "time",
+          "label": "From",
+          "default": "09:00",
+          "description": "No reminders before this time"
+        },
+        "free_move_to": {
+          "type": "time",
+          "label": "To",
+          "default": "21:00",
+          "description": "No reminders after this time"
+        }
+      }
+    },
+    "water": {
+      "type": "group",
+      "label": "Water",
+      "description": "Menu > WATER: OK adds a glass, the wheel corrects it. Starts from 0 every day",
+      "fields": {
+        "water_goal": {
+          "type": "integer",
+          "label": "Daily goal (glasses)",
+          "default": 8,
+          "min": 1,
+          "max": 20
+        },
+        "water_every": {
+          "type": "integer",
+          "label": "Remind every (min)",
+          "description": "During working hours, after this long without a glass, until the goal. OK on the reminder counts a glass. 0 = off",
+          "default": 60,
+          "min": 0,
+          "max": 240,
+          "step": 15
+        },
+        "water_sound": {
+          "type": "enum",
+          "label": "Reminder sound",
+          "description": "Stock sound of the bar (Off = silent)",
+          "default": "volume_change",
+          "options": [
+            {
+              "value": "none",
+              "label": "Off"
+            },
+            {
+              "value": "calendar_event_starts",
+              "label": "Chime: event starts"
+            },
+            {
+              "value": "calendar_reminder_ends",
+              "label": "Chime: reminder ends"
+            },
+            {
+              "value": "volume_change",
+              "label": "Click"
+            }
+          ]
+        }
+      }
+    },
+    "light_sound": {
+      "type": "group",
+      "label": "Brightness & volume",
+      "description": "Brightness and volume by time slot (Keep = do not touch). Night wins over the rest",
+      "fields": {
+        "bright_work": {
+          "type": "enum",
+          "label": "Brightness at work",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep"
+            },
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            },
+            {
+              "value": "25",
+              "label": "25%"
+            },
+            {
+              "value": "50",
+              "label": "50%"
+            },
+            {
+              "value": "75",
+              "label": "75%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            }
+          ]
+        },
+        "bright_free": {
+          "type": "enum",
+          "label": "Brightness in free time",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep"
+            },
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            },
+            {
+              "value": "25",
+              "label": "25%"
+            },
+            {
+              "value": "50",
+              "label": "50%"
+            },
+            {
+              "value": "75",
+              "label": "75%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            }
+          ]
+        },
+        "bright_night": {
+          "type": "enum",
+          "label": "Brightness at night",
+          "default": "10",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep"
+            },
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            },
+            {
+              "value": "25",
+              "label": "25%"
+            },
+            {
+              "value": "50",
+              "label": "50%"
+            },
+            {
+              "value": "75",
+              "label": "75%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            }
+          ]
+        },
+        "vol_work": {
+          "type": "enum",
+          "label": "Volume at work",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep"
+            },
+            {
+              "value": "0",
+              "label": "0%"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            },
+            {
+              "value": "25",
+              "label": "25%"
+            },
+            {
+              "value": "50",
+              "label": "50%"
+            },
+            {
+              "value": "75",
+              "label": "75%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            }
+          ]
+        },
+        "vol_free": {
+          "type": "enum",
+          "label": "Volume in free time",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep"
+            },
+            {
+              "value": "0",
+              "label": "0%"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            },
+            {
+              "value": "25",
+              "label": "25%"
+            },
+            {
+              "value": "50",
+              "label": "50%"
+            },
+            {
+              "value": "75",
+              "label": "75%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            }
+          ]
+        },
+        "vol_night": {
+          "type": "enum",
+          "label": "Volume at night",
+          "default": "0",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep"
+            },
+            {
+              "value": "0",
+              "label": "0%"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            },
+            {
+              "value": "25",
+              "label": "25%"
+            },
+            {
+              "value": "50",
+              "label": "50%"
+            },
+            {
+              "value": "75",
+              "label": "75%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            }
+          ]
+        },
+        "night_from": {
+          "type": "time",
+          "label": "Night from",
+          "default": "22:00"
+        },
+        "night_to": {
+          "type": "time",
+          "label": "Night to",
+          "default": "07:00"
+        }
+      }
+    },
+    "display": {
+      "type": "group",
+      "label": "Display",
+      "fields": {
+        "show_clock": {
+          "type": "boolean",
+          "label": "Show clock",
+          "description": "Show the current time next to the pomodoro",
+          "default": true
+        },
+        "big_timer": {
+          "type": "boolean",
+          "label": "Big timer",
+          "description": "Countdown in a large font (off = the bar's small native countdown)",
+          "default": true
+        },
+        "animations": {
+          "type": "boolean",
+          "label": "Animations",
+          "description": "Shine on the progress bar, pulsing current block and soft phase changes",
+          "default": true
+        },
+        "anim_speed": {
+          "type": "enum",
+          "label": "Animation speed",
+          "description": "Light: the shine and pulse move once a second, with the countdown (less work for the bar, no skipped seconds). Smooth: twice a second (more fluid, more work)",
+          "default": "light",
+          "options": [
+            {
+              "value": "light",
+              "label": "Light (1/s)"
+            },
+            {
+              "value": "smooth",
+              "label": "Smooth (2/s)"
+            }
+          ]
+        },
+        "texts": {
+          "type": "group",
+          "label": "Screen texts",
+          "description": "Words shown on the bar (empty = the default one)",
+          "fields": {
+            "focus_text": {
+              "type": "string",
+              "label": "Focus",
+              "default": "FOCUS",
+              "max_length": 32,
+              "description": "While working (scrolls if it does not fit)"
+            },
+            "break_text": {
+              "type": "string",
+              "label": "Break",
+              "default": "BREAK",
+              "max_length": 32,
+              "description": "During a short break (scrolls if it does not fit)"
+            },
+            "long_break_text": {
+              "type": "string",
+              "label": "Long break",
+              "default": "LONG",
+              "max_length": 32,
+              "description": "During the long break (scrolls if it does not fit)"
+            },
+            "end_text": {
+              "type": "string",
+              "label": "Day over",
+              "default": "END",
+              "max_length": 32,
+              "description": "Orange screen for 2 min when the workday ends (scrolls if it does not fit)"
+            },
+            "free_text": {
+              "type": "string",
+              "label": "Off hours",
+              "default": "FREE",
+              "max_length": 32,
+              "description": "Blue screen outside working hours (scrolls if it does not fit)"
+            },
+            "welcome_text": {
+              "type": "string",
+              "label": "Welcome",
+              "default": "WELCOME",
+              "max_length": 32,
+              "description": "Message after SHIFT HAPPENS when the app opens (scrolls if it does not fit)"
+            }
+          }
+        }
+      }
+    },
+    "countdown": {
+      "type": "group",
+      "label": "Menu: DAYS (countdown)",
+      "description": "Days to a date: menu DAYS and, in FREE, alternating with the next day. Day 0 = off",
+      "fields": {
+        "countdown_label": {
+          "type": "string",
+          "label": "Text",
+          "default": "",
+          "max_length": 32,
+          "description": "e.g. VACATION"
+        },
+        "countdown_day": {
+          "type": "integer",
+          "label": "Day",
+          "default": 0,
+          "min": 0,
+          "max": 31,
+          "step": 1,
+          "description": "0 = off"
+        },
+        "countdown_month": {
+          "type": "enum",
+          "label": "Month",
+          "default": "12",
+          "options": [
+            {
+              "value": "1",
+              "label": "Jan"
+            },
+            {
+              "value": "2",
+              "label": "Feb"
+            },
+            {
+              "value": "3",
+              "label": "Mar"
+            },
+            {
+              "value": "4",
+              "label": "Apr"
+            },
+            {
+              "value": "5",
+              "label": "May"
+            },
+            {
+              "value": "6",
+              "label": "Jun"
+            },
+            {
+              "value": "7",
+              "label": "Jul"
+            },
+            {
+              "value": "8",
+              "label": "Aug"
+            },
+            {
+              "value": "9",
+              "label": "Sep"
+            },
+            {
+              "value": "10",
+              "label": "Oct"
+            },
+            {
+              "value": "11",
+              "label": "Nov"
+            },
+            {
+              "value": "12",
+              "label": "Dec"
+            }
+          ]
+        },
+        "countdown_year": {
+          "type": "enum",
+          "label": "Year",
+          "default": "2026",
+          "options": [
+            {
+              "value": "2025",
+              "label": "2025"
+            },
+            {
+              "value": "2026",
+              "label": "2026"
+            },
+            {
+              "value": "2027",
+              "label": "2027"
+            },
+            {
+              "value": "2028",
+              "label": "2028"
+            },
+            {
+              "value": "2029",
+              "label": "2029"
+            },
+            {
+              "value": "2030",
+              "label": "2030"
+            },
+            {
+              "value": "2031",
+              "label": "2031"
+            },
+            {
+              "value": "2032",
+              "label": "2032"
+            },
+            {
+              "value": "2033",
+              "label": "2033"
+            },
+            {
+              "value": "2034",
+              "label": "2034"
+            },
+            {
+              "value": "2035",
+              "label": "2035"
+            },
+            {
+              "value": "2036",
+              "label": "2036"
+            },
+            {
+              "value": "2037",
+              "label": "2037"
+            },
+            {
+              "value": "2038",
+              "label": "2038"
+            },
+            {
+              "value": "2039",
+              "label": "2039"
+            },
+            {
+              "value": "2040",
+              "label": "2040"
+            }
+          ]
+        }
+      }
+    },
+    "world_clock": {
+      "type": "group",
+      "label": "Menu: WORLD (world clock)",
+      "description": "Time somewhere else: menu WORLD",
+      "fields": {
+        "world_label": {
+          "type": "string",
+          "label": "Name",
+          "default": "",
+          "max_length": 16,
+          "description": "e.g. NYC"
+        },
+        "world_offset": {
+          "type": "string",
+          "label": "UTC offset",
+          "default": "",
+          "max_length": 9,
+          "description": "e.g. -05:00 or +05:30 (change it yourself for summer time). Empty = off"
+        }
+      }
+    }
+  }
+}
