@@ -295,7 +295,7 @@ src/appmeta/img_*.png       iconos propios de los avisos (16×16) · sh_*.png su
 icons.py                    dibuja los iconos desde pixel art en texto → src/appmeta/
 build.py                    tests + busy-cli build → dist/io.github.womzilla.shifthappens.tgz
 tools/screenshot.py         capturas 72×16 desde la barra (para el catálogo)
-catalog/manifest.yml        ficha para el catálogo de apps de BUSY
+catalog.json                textos y capturas para el catálogo de apps de BUSY (busy-emulator submit)
 tests/             tests en Node (barra falsa en tests/harness.js)
 TODO.md            hoja de ruta, mejoras e ideas
 CLAUDE.md          contexto para Claude Code (trampas de la barra, cómo probar)

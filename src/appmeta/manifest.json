@@ -2,7 +2,7 @@
   "format_version": 1,
   "id": "io.github.womzilla.shifthappens",
   "name": "Shift Happens",
-  "version": "1.42.0",
+  "version": "1.42.1",
   "api_version": "0.1.0",
   "description": "Automatic pomodoro inside your working hours",
   "author": "Womzilla",

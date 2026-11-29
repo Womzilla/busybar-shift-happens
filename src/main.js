@@ -2486,15 +2486,16 @@ function tick() {
       summaryRequested = false;
       summaryUntil = (now.sec < summaryUntil) ? 0 : now.sec + summarySecs(s, now);   // 2nd press closes it
     }
+    // Meeting alert (calendar): N min before and when it starts. Like the
+    // break / back-to-work alerts, it wins over the summary.
+    checkMeetings(s, now);
+    if (meetInfo && now.sec < meetUntil) return showMeeting();
+
     var alertOn = now.sec < standUpUntil || now.sec < focusUntil;   // alerts win over the summary
     if (now.sec < summaryUntil && !alertOn) {
       var inWorkday = today && now.sec >= start && now.sec < end;
       return showSummary(s, start, end, inWorkday ? phaseAt(now.sec - start, s, end - start) : null, now);
     }
-
-    // Meeting alert (calendar): N min before and when it starts
-    checkMeetings(s, now);
-    if (meetInfo && now.sec < meetUntil) return showMeeting();
 
     // Manual pomodoro session: takes over until it ends
     if (manual) {

@@ -243,3 +243,16 @@ test("meeting alert: the event as the title, the time left below, then STARTS NO
   const seen = await watch(bar, 10 * SEC, s => s.layout === "meeting" ? s.texts.hint : "");
   assert.ok(seen.some(x => x.what === "STARTS NOW" && x.at >= "11:00:00"), JSON.stringify(seen));
 });
+
+test("a meeting alert that comes while the summary is on screen still shows", async () => {
+  const ics = ["BEGIN:VCALENDAR", "BEGIN:VEVENT", "UID:m", "SUMMARY:Team sync", "DTSTART:20261117T110000",
+               "DTEND:20261117T113000", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  // with an event, the opening summary stays "Event text time" (60 s): 10:54:45 -> 10:55:45
+  const bar = await createBar({ start: "2026-11-17T10:54:40", ics: ics,
+                                settings: { calendar_url: "https://example.test/cal.ics", meeting_alert_min: 5 } });
+  await bar.skipIntro();
+  assert.equal(bar.screen().layout, "summary");
+  await bar.advance(25 * SEC);                                   // 10:55:10
+  assert.equal(bar.screen().layout, "meeting");
+  assert.equal(bar.screen().texts.msg, "Team sync");
+});
