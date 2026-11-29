@@ -5,3 +5,11 @@ node_modules/
 # Claude Code notes: local only
 CLAUDE.md
 CLAUDE.local.md
+
+# Kept out of the public repository by BUSY Bar Emulator
+.busy/
+submission/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
